@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ClearAllButton.MainPage"
+             xmlns:local ="clr-namespace:ClearAllButton.ViewModels"
+             Title="Очистка полей">
+
+    <ContentPage.BindingContext>
+        <local:MainViewModel/>
+    </ContentPage.BindingContext>
+
+    <Grid Margin="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          ColumnDefinitions="80,*">
+
+       
+        <Label Grid.Row="0" Grid.Column="0" 
+               Text="Имя:" 
+               VerticalOptions="Center"
+               FontSize="16"/>
+
+        <Entry Grid.Row="0" Grid.Column="1" 
+               Text="{Binding Name}"
+               Placeholder="Введите имя"
+               FontSize="16"/>
+
+        <Label Grid.Row="1" Grid.Column="0" 
+               Text="Email:" 
+               VerticalOptions="Center"
+               FontSize="16"/>
+
+        <Entry Grid.Row="1" Grid.Column="1" 
+               Text="{Binding Email}"
+               Placeholder="example@mail.com"
+               Keyboard="Email"
+               FontSize="16"/>
+
+        <Label Grid.Row="2" Grid.Column="0" 
+               Text="Телефон:" 
+               VerticalOptions="Center"
+               FontSize="16"/>
+
+        <Entry Grid.Row="2" Grid.Column="1" 
+               Text="{Binding Phone}"
+               Placeholder="+7 (999) 123-45-67"
+               Keyboard="Telephone"
+               FontSize="16"/>
+
+        <Button Grid.Row="3" Grid.ColumnSpan="2"
+                Text="Очистить всё"
+                Command="{Binding ClearCommand}"
+                BackgroundColor="#FFE74C3C"
+                TextColor="White"
+                FontSize="18"
+                FontAttributes="Bold"
+                HeightRequest="50"
+                Margin="5"
+                CornerRadius="8"/>
+
+    </Grid>
+
+</ContentPage>
